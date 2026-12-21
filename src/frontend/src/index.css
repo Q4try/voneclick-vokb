@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0B4F8A;
+  --brand-primary-dark: #083B68;
+  --brand-primary-soft: #EBF3FA;
+  --brand-accent: #0F766E;
+  --brand-accent-soft: #E6F5F3;
+}
+
+@layer base {
+  html {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #0F172A;
+    background-color: #F3F6FA;
+  }
+
+  /* High-visibility keyboard focus indicator (WCAG 2.1 AA / ТЗ п. 5) */
+  *:focus-visible {
+    outline: 3px solid var(--brand-primary) !important;
+    outline-offset: 2px !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--brand-primary);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(11, 79, 138, 0.35);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.btn-brand {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.btn-brand:hover:not(:disabled) {
+  background-color: var(--brand-primary-dark);
+}
+
+.text-brand {
+  color: var(--brand-primary);
+}
+
+.bg-brand {
+  background-color: var(--brand-primary);
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-primary-soft);
+}
+
+.border-brand {
+  border-color: var(--brand-primary);
+}
+
+/* Official A4 paper simulation for visual template designer */
+.a4-paper {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 1px 4px rgba(15, 23, 42, 0.08);
+  border: 1px solid #cbd5e1;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

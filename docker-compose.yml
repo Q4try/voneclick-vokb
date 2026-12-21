@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: voneclick-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vokb_oneclick
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-VokbDb_ChangeMe_2026!}
+    volumes:
+      - voneclick_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vokb_oneclick"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voneclick-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-5050}:8080"
+    environment:
+      PORT: "8080"
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=vokb_oneclick;Username=postgres;Password=${POSTGRES_PASSWORD:-VokbDb_ChangeMe_2026!}"
+      Jwt__Secret: "${JWT_SECRET:-VOKB_OneClick_SuperSecret_SigningKey_ChangeMe_AtLeast64Characters_2026!}"
+      Storage__RootPath: "/app/storage"
+      Storage__LibreOfficePath: "/usr/bin/soffice"
+    volumes:
+      - voneclick_storage:/app/storage
+
+volumes:
+  voneclick_pgdata:
+  voneclick_storage:

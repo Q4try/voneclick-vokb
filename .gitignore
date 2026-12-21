@@ -1,0 +1,26 @@
+# Портативные инструменты и локальные данные (не загружать в GitHub)
+tools/
+data/
+storage/
+app/
+*.zip
+*.7z
+*.log
+
+# .NET build artifacts
+src/backend/bin/
+src/backend/obj/
+src/backend/wwwroot/
+
+# Frontend build artifacts & dependencies
+src/frontend/node_modules/
+src/frontend/dist/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.user
+*.suo

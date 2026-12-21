@@ -1,0 +1,12 @@
+tools/
+data/
+storage/
+app/
+*.zip
+*.log
+.git/
+src/backend/bin/
+src/backend/obj/
+src/backend/wwwroot/
+src/frontend/node_modules/
+src/frontend/dist/
