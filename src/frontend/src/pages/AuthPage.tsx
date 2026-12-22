@@ -113,38 +113,38 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F6FA] flex items-center justify-center p-4 lg:p-8">
-      <div className="w-full max-w-6xl bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <div className="min-h-screen bg-[#F3F6FA] flex items-center justify-center p-3 sm:p-4 lg:p-8">
+      <div className="w-full max-w-6xl bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Corporate Panel */}
         <div
-          className="lg:col-span-5 p-8 lg:p-10 text-white flex flex-col justify-between relative overflow-hidden"
+          className="lg:col-span-5 p-5 sm:p-8 lg:p-10 text-white flex flex-col justify-between relative overflow-hidden"
           style={{
             background: `linear-gradient(155deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%)`,
           }}
         >
-          <div className="relative z-10 space-y-6">
-            <div className="flex items-center gap-3.5">
-              <div className="bg-white/15 p-1.5 rounded-2xl backdrop-blur-xs">
+          <div className="relative z-10 space-y-4 sm:space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="bg-white/15 p-1.5 rounded-2xl backdrop-blur-xs shrink-0">
                 <OrgLogo size="md" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-bold uppercase tracking-wider text-sky-200">
                   {org.shortName}
                 </div>
-                <h1 className="text-2xl font-extrabold tracking-tight">«В один клик»</h1>
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">«В один клик»</h1>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <p className="text-lg font-semibold text-white leading-snug">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-base sm:text-lg font-semibold text-white leading-snug">
                 Система формирования и печати заявлений по единой форме (СТБ 6.38-2016)
               </p>
-              <p className="text-sm text-sky-100/90 leading-relaxed">
+              <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed">
                 {org.fullName}
               </p>
             </div>
 
-            <ul className="space-y-3.5 pt-2 text-sm text-sky-50">
+            <ul className="hidden sm:block space-y-3.5 pt-2 text-sm text-sky-50">
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
                 <span>Сокращение времени оформления типовых заявлений с 15 минут до 2 минут</span>
@@ -161,7 +161,7 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {/* Official organization support footer */}
-          <div className="relative z-10 mt-8 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs space-y-2 text-xs text-sky-100">
+          <div className="hidden sm:block relative z-10 mt-6 lg:mt-8 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs space-y-2 text-xs text-sky-100">
             <div className="font-bold uppercase tracking-wider text-sky-200">
               Отдел АСУП · Техническая поддержка
             </div>
@@ -183,7 +183,7 @@ export const AuthPage: React.FC = () => {
         </div>
 
         {/* Right Form Panel */}
-        <div className="lg:col-span-7 p-7 lg:p-10 flex flex-col justify-center">
+        <div className="lg:col-span-7 p-5 sm:p-7 lg:p-10 flex flex-col justify-center">
           <div className="max-w-xl mx-auto w-full">
             {/* Unified Login & Registration Tabs */}
             <div

@@ -112,7 +112,7 @@ export const CabinetPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Profile Header Card */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 lg:p-6 shadow-2xs">
+      <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 lg:p-6 shadow-2xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0">
@@ -169,7 +169,7 @@ export const CabinetPage: React.FC = () => {
 
         {pwOpen && (
           <form onSubmit={handlePasswordChange} className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-end gap-3">
-            <div>
+            <div className="w-full sm:w-auto">
               <label htmlFor="cur-pw" className="block text-xs font-bold text-slate-700 mb-1">
                 Текущий пароль
               </label>
@@ -179,10 +179,10 @@ export const CabinetPage: React.FC = () => {
                 required
                 value={curPw}
                 onChange={(e) => setCurPw(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                className="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
             </div>
-            <div>
+            <div className="w-full sm:w-auto">
               <label htmlFor="new-pw" className="block text-xs font-bold text-slate-700 mb-1">
                 Новый пароль (мин. 6 симв.)
               </label>
@@ -193,7 +193,7 @@ export const CabinetPage: React.FC = () => {
                 minLength={6}
                 value={newPw}
                 onChange={(e) => setNewPw(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                className="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 text-sm"
               />
             </div>
             <button
@@ -209,8 +209,8 @@ export const CabinetPage: React.FC = () => {
 
       {/* Tabs: History vs Profile Change Requests */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
-        <div className="px-5 pt-4 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3">
-          <div className="flex gap-2" role="tablist">
+        <div className="px-3.5 sm:px-5 pt-3 sm:pt-4 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3 overflow-x-auto">
+          <div className="flex gap-2 whitespace-nowrap" role="tablist">
             <button
               type="button"
               role="tab"

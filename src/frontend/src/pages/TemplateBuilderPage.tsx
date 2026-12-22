@@ -413,7 +413,7 @@ export const TemplateBuilderPage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="tpl-code" className="block text-xs font-bold text-slate-700 mb-1">
                   Системный код *
@@ -440,7 +440,7 @@ export const TemplateBuilderPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="tpl-okud" className="block text-xs font-bold text-slate-700 mb-1">
                   Код по ОКУД (ОКРБ 010-2023)
@@ -488,7 +488,7 @@ export const TemplateBuilderPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="tpl-cat" className="block text-xs font-bold text-slate-700 mb-1">
                   Категория *

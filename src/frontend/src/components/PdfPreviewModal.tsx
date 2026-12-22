@@ -88,31 +88,51 @@ export const PdfPreviewModal: React.FC<Props> = ({ statement, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdf-modal-title"
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
     >
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h2 id="pdf-modal-title" className="text-base font-bold text-slate-950 truncate">
-                {statement.templateTitle} — № {statement.registrationNumber}
-              </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                PDF/A-2b
-              </span>
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden">
+        <div className="px-3.5 sm:px-5 py-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 bg-slate-50">
+          <div className="flex items-start justify-between gap-2 min-w-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 id="pdf-modal-title" className="text-sm sm:text-base font-bold text-slate-950 truncate">
+                  {statement.templateTitle} — № {statement.registrationNumber}
+                </h2>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  PDF/A-2b
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 truncate">
+                Заявитель: {statement.authorFullName} ({statement.authorDepartment})
+              </p>
             </div>
-            <p className="text-xs text-slate-600 truncate">
-              Заявитель: {statement.authorFullName} ({statement.authorDepartment})
-            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Закрыть окно просмотра"
+              className="sm:hidden p-1.5 rounded-xl text-slate-600 hover:bg-slate-200 cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            {pdfUrl && (
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-800"
+              >
+                Открыть PDF
+              </a>
+            )}
             <button
               type="button"
               onClick={handlePrint}
               disabled={!pdfUrl}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               Печать
@@ -121,7 +141,7 @@ export const PdfPreviewModal: React.FC<Props> = ({ statement, onClose }) => {
               type="button"
               onClick={handleDownloadDocx}
               disabled={downloadingDocx}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-50 cursor-pointer"
             >
               <FileText className="w-4 h-4 text-sky-700" />
               DOCX
@@ -129,7 +149,7 @@ export const PdfPreviewModal: React.FC<Props> = ({ statement, onClose }) => {
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold btn-brand cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold btn-brand cursor-pointer"
             >
               <Download className="w-4 h-4" />
               PDF/A
@@ -138,7 +158,7 @@ export const PdfPreviewModal: React.FC<Props> = ({ statement, onClose }) => {
               type="button"
               onClick={onClose}
               aria-label="Закрыть окно просмотра"
-              className="p-2 rounded-xl text-slate-600 hover:bg-slate-200 cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-xl text-slate-600 hover:bg-slate-200 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

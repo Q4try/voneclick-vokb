@@ -420,14 +420,14 @@ export const StatementWizardPage: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header + Readiness indicator */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
             <TemplateIcon name={template.icon} className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl font-extrabold text-slate-950">{template.title}</h1>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <h1 className="text-lg sm:text-xl font-extrabold text-slate-950 break-words">{template.title}</h1>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
                 {template.category}
               </span>
@@ -448,7 +448,7 @@ export const StatementWizardPage: React.FC = () => {
         </div>
 
         {/* Live 100% validation progress badge */}
-        <div className="min-w-[230px] bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <div className="w-full lg:w-auto lg:min-w-[230px] bg-slate-50 border border-slate-200 rounded-xl p-3">
           <div className="flex items-center justify-between text-xs font-bold mb-1.5">
             <span className="text-slate-700">Готовность формы</span>
             <span className={isForm100Valid ? 'text-emerald-700' : 'text-brand'}>
@@ -467,8 +467,8 @@ export const StatementWizardPage: React.FC = () => {
       </div>
 
       {/* Stepper Bar */}
-      <nav aria-label="Шаги мастера оформления" className="bg-white rounded-2xl border border-slate-200/90 px-5 py-3.5 shadow-2xs">
-        <ol className="flex flex-wrap items-center gap-2 sm:gap-4">
+      <nav aria-label="Шаги мастера оформления" className="bg-white rounded-2xl border border-slate-200/90 px-3.5 sm:px-5 py-3 shadow-2xs">
+        <ol className="flex flex-wrap items-center gap-2 sm:gap-3">
           {wizardSteps.map((label, idx) => {
             const isCurrent = idx === currentStep;
             const isDone = idx < currentStep;
@@ -479,7 +479,7 @@ export const StatementWizardPage: React.FC = () => {
                   type="button"
                   disabled={!canClick}
                   onClick={() => canClick && setCurrentStep(idx)}
-                  className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-sm font-bold transition-colors ${
+                  className={`flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
                     isCurrent
                       ? 'bg-brand text-white'
                       : isDone
@@ -512,7 +512,7 @@ export const StatementWizardPage: React.FC = () => {
       </nav>
 
       {/* Step Content Card */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-2xs">
         {/* STEP 0: Autofilled Profile Data (Read-Only + Request Change) */}
         {currentStep === 0 && user && (
           <div className="space-y-5">
@@ -869,7 +869,21 @@ export const StatementWizardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="h-[62vh] rounded-xl overflow-hidden border border-slate-300 bg-slate-200/70 relative">
+            {previewPdfUrl && !previewError && (
+              <div className="flex sm:hidden justify-end">
+                <a
+                  href={previewPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-soft text-brand border border-sky-200"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  Открыть PDF на весь экран
+                </a>
+              </div>
+            )}
+
+            <div className="h-[55vh] sm:h-[62vh] rounded-xl overflow-hidden border border-slate-300 bg-slate-200/70 relative">
               {previewLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-700 bg-slate-100/90 z-10">
                   <Loader2 className="w-8 h-8 animate-spin text-brand" />
@@ -894,7 +908,7 @@ export const StatementWizardPage: React.FC = () => {
         )}
 
         {/* Wizard Navigation Footer */}
-        <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between gap-3">
+        <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {

@@ -94,34 +94,34 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Corporate Welcome Banner */}
-      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 lg:p-6 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <section className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 lg:p-6 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5 min-w-0">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-brand bg-brand-soft px-2.5 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
-            Единая система заявлений {org.shortName}
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>Единая система заявлений {org.shortName}</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight break-words leading-snug">
             Здравствуйте, {user?.fullName}!
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Выберите нужную форму документа — ваши реквизиты ({user?.position}, {user?.department}) подставятся автоматически.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
-          <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div className="px-3.5 sm:px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90">
             <div className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-brand" />
-              Доступно форм
+              <Layers className="w-3.5 h-3.5 text-brand shrink-0" />
+              <span>Доступно форм</span>
             </div>
             <div className="text-2xl font-extrabold text-slate-950 mt-0.5">
               {stats?.activeTemplates ?? templates.length}
             </div>
           </div>
-          <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90">
+          <div className="px-3.5 sm:px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90">
             <div className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-emerald-700" />
-              Мои заявления
+              <Clock className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <span>Мои заявления</span>
             </div>
             <div className="text-2xl font-extrabold text-slate-950 mt-0.5">
               {stats?.myStatements ?? recentStatements.length}
@@ -130,11 +130,11 @@ export const DashboardPage: React.FC = () => {
           {user?.role === 'Admin' && (
             <Link
               to="/admin/users"
-              className="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100/70 border border-amber-200 transition-colors"
+              className="col-span-2 sm:col-span-1 px-3.5 sm:px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100/70 border border-amber-200 transition-colors"
             >
               <div className="text-xs font-semibold text-amber-900 flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5" />
-                Заявки в ИТ
+                <Users className="w-3.5 h-3.5 shrink-0" />
+                <span>Заявки в ИТ</span>
               </div>
               <div className="text-2xl font-extrabold text-amber-950 mt-0.5">
                 {(stats?.pendingUsers ?? 0) + (stats?.pendingProfileRequests ?? 0)}
@@ -156,8 +156,8 @@ export const DashboardPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <div className="relative w-full sm:w-auto">
               <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
@@ -165,7 +165,7 @@ export const DashboardPage: React.FC = () => {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Поиск по названию..."
                 aria-label="Поиск шаблонов заявлений"
-                className="pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 w-56"
+                className="pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 w-full sm:w-56"
               />
             </div>
 
@@ -281,17 +281,17 @@ export const DashboardPage: React.FC = () => {
                   const st = STATEMENT_STATUS_META[s.status] ?? STATEMENT_STATUS_META.Submitted;
                   return (
                     <tr key={s.id} className="hover:bg-slate-50/70">
-                      <td className="py-3 px-4 font-mono font-bold text-xs text-slate-900">
+                      <td className="py-3 px-4 font-mono font-bold text-xs text-slate-900 whitespace-nowrap">
                         {s.registrationNumber}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-900">{s.templateTitle}</td>
-                      <td className="py-3 px-4 text-slate-600 text-xs">{formatDateTimeRu(s.createdAt)}</td>
-                      <td className="py-3 px-4">
+                      <td className="py-3 px-4 font-semibold text-slate-900 min-w-[160px]">{s.templateTitle}</td>
+                      <td className="py-3 px-4 text-slate-600 text-xs whitespace-nowrap">{formatDateTimeRu(s.createdAt)}</td>
+                      <td className="py-3 px-4 whitespace-nowrap">
                         <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${st.className}`}>
                           {st.label}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
