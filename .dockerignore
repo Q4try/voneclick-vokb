@@ -1,7 +1,7 @@
-tools/
-data/
-storage/
-app/
+/tools/
+/data/
+/storage/
+/app/
 *.zip
 *.log
 .git/
